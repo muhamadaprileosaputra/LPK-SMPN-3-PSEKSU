@@ -344,10 +344,7 @@
                     </select>
                 </div>
 
-                <div class="form-group">
-                    <label for="whatsapp">Nomor WhatsApp (Aktif)</label>
-                    <input type="tel" id="whatsapp" class="form-control" placeholder="Contoh: 081234567890" required>
-                </div>
+                <!-- Kolom Nomor WA DIHAPUS -->
 
                 <div class="form-group">
                     <label>Pilih Lomba yang Diikuti:</label>
@@ -393,14 +390,15 @@
                             <th>No</th>
                             <th>Nama</th>
                             <th>Kelas</th>
-                            <th>WhatsApp</th>
+                            <!-- Kolom WhatsApp DIHAPUS -->
                             <th>Lomba Diikuti</th>
                         </tr>
                     </thead>
                     <tbody>
                         <!-- Data akan muncul di sini -->
+                        <!-- Colspan diubah menjadi 4 karena kolom WA dihapus -->
                         <tr id="emptyRow">
-                            <td colspan="5" style="text-align: center; color: #777;">Belum ada data pendaftar.</td>
+                            <td colspan="4" style="text-align: center; color: #777;">Belum ada data pendaftar.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -449,11 +447,11 @@
                     // Format badge lomba
                     const lombaBadges = data.lomba.map(l => `<span class="badge">${l}</span>`).join('');
 
+                    // Kolom tabel diperbarui (tidak ada WA)
                     row.innerHTML = `
                         <td>${index + 1}</td>
                         <td><strong>${data.name}</strong></td>
                         <td>${data.kelas}</td>
-                        <td>${data.wa}</td>
                         <td>${lombaBadges}</td>
                     `;
                     
@@ -470,7 +468,8 @@
                 // Ambil nilai input
                 const name = document.getElementById('fullName').value.trim();
                 const kelas = document.getElementById('kelas').value;
-                const wa = document.getElementById('whatsapp').value.trim();
+                
+                // Variabel wa DIHAPUS dari sini
                 
                 // Ambil checkbox yang dipilih
                 const checkedBoxes = document.querySelectorAll('input[name="lomba"]:checked');
@@ -484,11 +483,10 @@
                     lombaError.style.display = 'none';
                 }
 
-                // Buat Object Data
+                // Buat Object Data (tanpa WA)
                 const newRegistration = {
                     name: name,
                     kelas: kelas,
-                    wa: wa,
                     lomba: selectedLomba
                 };
 
@@ -518,4 +516,4 @@
         });
     </script>
 </body>
-</html>
+    </html>
